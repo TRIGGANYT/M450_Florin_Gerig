@@ -130,4 +130,30 @@ public class BankkontoTests
         Assert.AreEqual(1010m, konto.Guthaben);
     }
 
+    [TestMethod]
+    public void Bankkonto_Jahresabschluss_Validierung()
+    {
+        Bankkonto konto = new Bankkonto();
+
+        // 1. März
+        konto.ZahleEin(1000m);
+
+        // 1. Juli
+        konto.SchreibeZinsGut(120);
+        konto.ZahleEin(1000m);
+
+        // 1. August
+        konto.SchreibeZinsGut(30);
+        konto.Beziehe(3000m);
+
+        // 1. Oktober
+        konto.SchreibeZinsGut(60);
+        konto.ZahleEin(2000m);
+
+        // 31. Dezember
+        konto.SchreibeZinsGut(90);
+        konto.SchliesseKontAb();
+
+        Assert.AreEqual(999.17m, konto.Guthaben);
+    }
 }
