@@ -3,4 +3,11 @@
 public class Bankkonto
 {
     public decimal Guthaben { get; private set; }
+    private static int naechsteNummer = 1;
+    public int KontoNummer { get; }
+    public Bankkonto()
+    {
+        KontoNummer = naechsteNummer;
+        naechsteNummer++;
+    }
 }

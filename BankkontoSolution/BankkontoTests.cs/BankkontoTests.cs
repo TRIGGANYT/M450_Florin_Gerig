@@ -8,13 +8,18 @@ public class BankkontoTests
     [TestMethod]
     public void NeuesKonto_GuthabenIstNull()
     {
-        // Arrange
         Bankkonto konto = new Bankkonto();
 
-        // Act
         decimal guthaben = konto.Guthaben;
 
-        // Assert
         Assert.AreEqual(0m, guthaben);
+    }
+
+    [TestMethod]
+    public void KontoNummern_SindEindeutig()
+    {
+        Bankkonto konto1 = new Bankkonto();
+        Bankkonto konto2 = new Bankkonto();
+        Assert.AreNotEqual(konto1.KontoNummer, konto2.KontoNummer);
     }
 }
