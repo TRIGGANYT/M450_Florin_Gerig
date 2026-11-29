@@ -1,4 +1,4 @@
 <Solution>
   <Project Path="BankkontoLib/BankkontoLib.csproj" />
-  <Project Path="BankkontoTests/BankkontoTests.csproj" />
+  <Project Path="BankkontoTests.cs/BankkontoTests.csproj" />
 </Solution>
