@@ -215,4 +215,70 @@ public class BankkontoTests
 
         Assert.AreEqual(jugendkonto1.Habenzins, jugendkonto2.Habenzins);
     }
+
+    [TestMethod]
+    public void R12_2_ZehnZahlungsauftraegeKostenlos()
+    {
+        Privatkonto konto = new Privatkonto();
+        Sparkonto zielkonto = new Sparkonto();
+        konto.ZahleEin(1000m);
+
+        for (int i = 0; i < 10; i++)
+        {
+            konto.Zahlungsauftrag(zielkonto, 10m);
+        }
+
+        Assert.AreEqual(900m, konto.Guthaben);
+        Assert.AreEqual(100m, zielkonto.Guthaben);
+    }
+
+    [TestMethod]
+    public void R12_3_ElfterZahlungsauftragKostenpflichtig()
+    {
+        Privatkonto konto = new Privatkonto();
+        Sparkonto zielkonto = new Sparkonto();
+        konto.ZahleEin(1000m);
+
+        for (int i = 0; i < 11; i++)
+        {
+            konto.Zahlungsauftrag(zielkonto, 10m);
+        }
+
+        Assert.AreEqual(888m, konto.Guthaben);
+        Assert.AreEqual(110m, zielkonto.Guthaben);
+    }
+
+    [TestMethod]
+    public void R12_4_ZwoelfZahlungsauftraege()
+    {
+        Privatkonto konto = new Privatkonto();
+        Sparkonto zielkonto = new Sparkonto();
+        konto.ZahleEin(1000m);
+
+        for (int i = 0; i < 12; i++)
+        {
+            konto.Zahlungsauftrag(zielkonto, 10m);
+        }
+
+        Assert.AreEqual(876m, konto.Guthaben);
+        Assert.AreEqual(120m, zielkonto.Guthaben);
+    }
+
+    [TestMethod]
+    public void R12_5_ZaehlerWirdJaehrlichZurueckgesetzt()
+    {
+        Privatkonto konto = new Privatkonto();
+        Sparkonto zielkonto = new Sparkonto();
+        konto.ZahleEin(1000m);
+
+        for (int i = 0; i < 10; i++)
+        {
+            konto.Zahlungsauftrag(zielkonto, 10m);
+        }
+
+        konto.SchliesseKontAb();
+        konto.Zahlungsauftrag(zielkonto, 10m);
+
+        Assert.AreEqual(840m, konto.Guthaben);
+    }
 }

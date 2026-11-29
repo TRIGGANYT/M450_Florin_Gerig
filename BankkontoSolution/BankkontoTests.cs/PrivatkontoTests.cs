@@ -70,4 +70,20 @@ public class PrivatkontoTests
 
         Assert.AreEqual(960m, konto.Guthaben);
     }
+
+    [TestMethod]
+    public void R12_1_NeunZahlungsauftraegeKostenlos()
+    {
+        Privatkonto konto = new Privatkonto();
+        Sparkonto zielkonto = new Sparkonto();
+        konto.ZahleEin(1000m);
+
+        for (int i = 0; i < 9; i++)
+        {
+            konto.Zahlungsauftrag(zielkonto, 10m);
+        }
+
+        Assert.AreEqual(910m, konto.Guthaben);
+        Assert.AreEqual(90m, zielkonto.Guthaben);
+    }
 }
