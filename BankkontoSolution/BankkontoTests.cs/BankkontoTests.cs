@@ -116,4 +116,18 @@ public class BankkontoTests
 
         Assert.AreEqual(1000m, konto.Guthaben);
     }
+
+    [TestMethod]
+    public void Kontoabschluss_KeineDoppeltenZinsen()
+    {
+        Bankkonto konto = new Bankkonto();
+        konto.ZahleEin(1000m);
+        konto.SchreibeZinsGut(360);
+
+        konto.SchliesseKontAb();
+        konto.SchliesseKontAb();
+
+        Assert.AreEqual(1010m, konto.Guthaben);
+    }
+
 }
