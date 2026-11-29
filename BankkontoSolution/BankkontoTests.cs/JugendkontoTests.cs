@@ -144,4 +144,15 @@ public class JugendkontoTests
     {
         Assert.ThrowsExactly<ArgumentException>(() => new Jugendkonto(-1));
     }
+
+    [TestMethod]
+    public void R10_JugendkontoKeineGebuehren()
+    { 
+        Jugendkonto konto = new Jugendkonto(18);
+        konto.ZahleEin(1000m);
+
+        konto.SchliesseKontAb();
+
+        Assert.AreEqual(1000m, konto.Guthaben);
+    }
 }

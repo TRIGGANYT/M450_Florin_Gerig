@@ -59,4 +59,15 @@ public class SparkontoTests
 
         Assert.AreEqual(1020m, konto.Guthaben);
     }
+
+    [TestMethod]
+    public void R10_SparkontoKeineGebuehren()
+    {
+        Sparkonto konto = new Sparkonto();
+        konto.ZahleEin(1000m);
+
+        konto.SchliesseKontAb();
+
+        Assert.AreEqual(1000m, konto.Guthaben);
+    }
 }
