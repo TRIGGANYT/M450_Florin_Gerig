@@ -105,4 +105,15 @@ public class BankkontoTests
 
         Assert.AreEqual(-1050m, konto.Guthaben);
     }
+
+    [TestMethod]
+    public void ZinsErstBeiKontoabschlussGebucht()
+    {
+        Bankkonto konto = new Bankkonto();
+        konto.ZahleEin(1000m);
+
+        konto.SchreibeZinsGut(360);
+
+        Assert.AreEqual(1000m, konto.Guthaben);
+    }
 }
