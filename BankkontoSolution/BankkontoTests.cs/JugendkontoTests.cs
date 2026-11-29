@@ -29,4 +29,36 @@ public class JugendkontoTests
         Assert.AreEqual(750m, konto.Guthaben);
     }
 
+    [TestMethod]
+    public void R7_2_UnterhalbGuthaben()
+    {
+        Jugendkonto konto = new Jugendkonto();
+        konto.ZahleEin(100m);
+
+        konto.Beziehe(99.99m);
+
+        Assert.AreEqual(0.01m, konto.Guthaben);
+    }
+
+    [TestMethod]
+    public void R7_3_GenauGuthaben()
+    {
+        Jugendkonto konto = new Jugendkonto();
+        konto.ZahleEin(100m);
+
+        konto.Beziehe(100m);
+
+        Assert.AreEqual(0m, konto.Guthaben);
+    }
+
+    [TestMethod]
+    public void R7_4_OberhalbGuthaben()
+    {
+        Jugendkonto konto = new Jugendkonto();
+        konto.ZahleEin(100m);
+
+        Assert.ThrowsExactly<InvalidOperationException>(() => konto.Beziehe(100.01m));
+
+        Assert.AreEqual(100m, konto.Guthaben);
+    }
 }
