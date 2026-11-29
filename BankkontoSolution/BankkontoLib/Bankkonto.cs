@@ -29,32 +29,36 @@ public abstract class Bankkonto : IKonto
         Beziehe(betrag);
         konto.ZahleEin(betrag);
     }
-    public void SchreibeZinsGut(int anzahlTage)
+    public decimal ErmittleZinssatz()
     {
-        decimal zinssatz;
-
         if (Guthaben < 0)
         {
-            zinssatz = AktivZins;
+            return AktivZins;
         }
         else if (Guthaben < 10000m)
         {
-            zinssatz = Habenzins;
+            return Habenzins;
         }
         else if (Guthaben < 50000m)
         {
-            zinssatz = Habenzins - 0.5m;
+            return Habenzins - 0.5m;
         }
         else if (Status == Kontostatus.VIP)
         {
-            zinssatz = Habenzins - 0.75m;
+            return Habenzins - 0.75m;
         }
         else
         {
-            zinssatz = Habenzins - 1m;
+            return Habenzins - 1m;
         }
+    }
 
-        aufgelaufeneZinsen += Guthaben * zinssatz * anzahlTage / 36000m;
+    public void SchreibeZinsGut(int anzahlTage)
+    {
+        decimal zinssatz = ErmittleZinssatz();
+
+        aufgelaufeneZinsen += Guthaben * zinssatz
+                             * anzahlTage / 36000m;
     }
     public void BerechneTageszins()
     {

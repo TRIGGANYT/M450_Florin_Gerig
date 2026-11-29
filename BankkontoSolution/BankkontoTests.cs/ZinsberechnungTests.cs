@@ -54,4 +54,27 @@ public class ZinsberechnungTests
 
         Assert.AreEqual(80800m, konto.Guthaben);
     }
+
+    [TestMethod]
+    [DataRow(-0.01, 5.0)]
+    [DataRow(0.00, 1.0)]
+    [DataRow(0.01, 1.0)]
+    public void G1_GrenzwertNull(
+    double guthaben, double erwarteterZins)
+    {
+        Privatkonto konto = new Privatkonto();
+
+        if (guthaben < 0)
+        {
+            konto.Beziehe(-(decimal)guthaben);
+        }
+        else
+        {
+            konto.ZahleEin((decimal)guthaben);
+        }
+
+        decimal zinssatz = konto.ErmittleZinssatz();
+
+        Assert.AreEqual((decimal)erwarteterZins, zinssatz);
+    }
 }
