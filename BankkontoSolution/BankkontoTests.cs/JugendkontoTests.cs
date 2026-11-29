@@ -61,4 +61,37 @@ public class JugendkontoTests
 
         Assert.AreEqual(100m, konto.Guthaben);
     }
+
+    [TestMethod]
+    public void R13_2_UnterhalbBezugslimite()
+    {
+        Jugendkonto konto = new Jugendkonto();
+        konto.ZahleEin(1000m);
+
+        konto.Beziehe(499.99m);
+
+        Assert.AreEqual(500.01m, konto.Guthaben);
+    }
+
+    [TestMethod]
+    public void R13_3_GenauBezugslimite()
+    {
+        Jugendkonto konto = new Jugendkonto();
+        konto.ZahleEin(1000m);
+
+        konto.Beziehe(500m);
+
+        Assert.AreEqual(500m, konto.Guthaben);
+    }
+
+    [TestMethod]
+    public void R13_4_OberhalbBezugslimite()
+    {
+        Jugendkonto konto = new Jugendkonto();
+        konto.ZahleEin(1000m);
+
+        Assert.ThrowsExactly<InvalidOperationException>(() => konto.Beziehe(500.01m));
+
+        Assert.AreEqual(1000m, konto.Guthaben);
+    }
 }
