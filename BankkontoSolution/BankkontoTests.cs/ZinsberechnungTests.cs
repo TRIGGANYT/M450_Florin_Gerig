@@ -98,4 +98,25 @@ public class ZinsberechnungTests
 
         Assert.AreEqual((decimal)erwarteterZins, zinssatz);
     }
+
+    [TestMethod]
+    [DataRow(49999.99, Kontostatus.Standard, 1.5)]
+    [DataRow(50000.00, Kontostatus.Standard, 1.0)]
+    [DataRow(50000.01, Kontostatus.Standard, 1.0)]
+    [DataRow(49999.99, Kontostatus.VIP, 1.5)]
+    [DataRow(50000.00, Kontostatus.VIP, 1.25)]
+    [DataRow(50000.01, Kontostatus.VIP, 1.25)]
+    public void G3_Grenzwert50000(
+    double guthaben,
+    Kontostatus status,
+    double erwarteterZins)
+    {
+        Sparkonto konto = new Sparkonto();
+        konto.Status = status;
+        konto.ZahleEin((decimal)guthaben);
+
+        decimal zinssatz = konto.ErmittleZinssatz();
+
+        Assert.AreEqual((decimal)erwarteterZins, zinssatz);
+    }
 }
