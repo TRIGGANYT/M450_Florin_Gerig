@@ -33,13 +33,17 @@ public abstract class Bankkonto : IKonto
     {
         decimal zinssatz;
 
-        if (Guthaben >= 0)
+        if (Guthaben < 0)
+        {
+            zinssatz = AktivZins;
+        }
+        else if (Guthaben < 10000m)
         {
             zinssatz = Habenzins;
         }
         else
         {
-            zinssatz = AktivZins;
+            zinssatz = Habenzins - 0.5m;
         }
 
         aufgelaufeneZinsen += Guthaben * zinssatz * anzahlTage / 36000m;
