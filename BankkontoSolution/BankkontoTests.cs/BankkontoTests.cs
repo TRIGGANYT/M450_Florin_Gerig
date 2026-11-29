@@ -281,4 +281,67 @@ public class BankkontoTests
 
         Assert.AreEqual(840m, konto.Guthaben);
     }
+
+    [TestMethod]
+    public void R15_1_TaeglicherHabenzins()
+    {
+        Bankkonto konto = new Testkonto();
+        konto.ZahleEin(3600m);
+
+        konto.BerechneTageszins();
+
+        Assert.AreEqual(3600m, konto.Guthaben);
+
+        konto.SchliesseKontAb();
+
+        Assert.AreEqual(3600.10m, konto.Guthaben);
+    }
+
+    [TestMethod]
+    public void R15_2_TaeglicherSollzins()
+    {
+        Bankkonto konto = new Testkonto();
+        konto.Beziehe(3600m);
+
+        konto.BerechneTageszins();
+
+        Assert.AreEqual(-3600m, konto.Guthaben);
+
+        konto.SchliesseKontAb();
+
+        Assert.AreEqual(-3600.50m, konto.Guthaben);
+    }
+
+    [TestMethod]
+    public void R15_3_TageszinsenWerdenAufsummiert()
+    {
+        Bankkonto konto = new Testkonto();
+        konto.ZahleEin(3600m);
+
+        konto.BerechneTageszins();
+        konto.BerechneTageszins();
+        konto.BerechneTageszins();
+
+        Assert.AreEqual(3600m, konto.Guthaben);
+
+        konto.SchliesseKontAb();
+
+        Assert.AreEqual(3600.30m, konto.Guthaben);
+    }
+
+    [TestMethod]
+    public void R15_4_ZinsenBeiWechselndemGuthaben()
+    {
+        Bankkonto konto = new Testkonto();
+        konto.ZahleEin(3600m);
+
+        konto.BerechneTageszins();
+
+        konto.ZahleEin(3600m);
+        konto.BerechneTageszins();
+
+        konto.SchliesseKontAb();
+
+        Assert.AreEqual(7200.30m, konto.Guthaben);
+    }
 }

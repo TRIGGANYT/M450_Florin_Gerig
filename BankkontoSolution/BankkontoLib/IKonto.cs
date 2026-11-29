@@ -9,5 +9,6 @@
         void Transferiere(Bankkonto konto, decimal betrag);
         void SchreibeZinsGut(int anzahlTage);
         void SchliesseKontAb();
+        void BerechneTageszins();
     }
 }

@@ -50,4 +50,8 @@ public abstract class Bankkonto : IKonto
 
         aufgelaufeneZinsen = 0m;
     }
+    public void BerechneTageszins()
+    {
+        SchreibeZinsGut(1);
+    }
 }
