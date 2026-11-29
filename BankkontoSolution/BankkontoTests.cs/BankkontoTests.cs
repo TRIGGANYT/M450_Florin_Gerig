@@ -206,8 +206,8 @@ public class BankkontoTests
         Sparkonto sparkonto1 = new Sparkonto();
         Sparkonto sparkonto2 = new Sparkonto();
 
-        Jugendkonto jugendkonto1 = new Jugendkonto();
-        Jugendkonto jugendkonto2 = new Jugendkonto();
+        Jugendkonto jugendkonto1 = new Jugendkonto(18);
+        Jugendkonto jugendkonto2 = new Jugendkonto(18);
 
         Assert.AreEqual(privatkonto1.Habenzins, privatkonto2.Habenzins);
 
