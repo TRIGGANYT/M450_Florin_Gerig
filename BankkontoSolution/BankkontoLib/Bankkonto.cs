@@ -1,6 +1,6 @@
 ﻿namespace BankkontoLib;
 
-public class Bankkonto
+public abstract class Bankkonto : IKonto
 {
     public decimal Guthaben { get; private set; }
     private static int naechsteNummer = 1;
@@ -17,7 +17,7 @@ public class Bankkonto
     {
         Guthaben += betrag;
     }
-    public void Beziehe(decimal betrag)
+    public virtual void Beziehe(decimal betrag)
     {
         Guthaben -= betrag;
     }
