@@ -8,8 +8,7 @@ public class Privatkonto : Bankkonto
     {
         if (Guthaben - betrag < -Ueberzugslimite)
         {
-            throw new InvalidOperationException(
-                "MaximalbetragUeberzugErreicht");
+            throw new InvalidOperationException("MaximalbetragUeberzugErreicht");
         }
 
         base.Beziehe(betrag);
