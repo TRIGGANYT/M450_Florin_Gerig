@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace BankkontoLib;
 
-namespace BankkontoLib
+public class Bankkonto
 {
-    internal class Bankkonto
-    {
-    }
+    public decimal Guthaben { get; private set; }
 }

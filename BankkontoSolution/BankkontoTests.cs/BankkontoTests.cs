@@ -1,11 +1,20 @@
-﻿namespace BankkontoTests.cs
+﻿using BankkontoLib;
+
+namespace BankkontoTests;
+
+[TestClass]
+public class BankkontoTests
 {
-    [TestClass]
-    public sealed class BankkontoTests
+    [TestMethod]
+    public void NeuesKonto_GuthabenIstNull()
     {
-        [TestMethod]
-        public void TestMethod1()
-        {
-        }
+        // Arrange
+        Bankkonto konto = new Bankkonto();
+
+        // Act
+        decimal guthaben = konto.Guthaben;
+
+        // Assert
+        Assert.AreEqual(0m, guthaben);
     }
 }
