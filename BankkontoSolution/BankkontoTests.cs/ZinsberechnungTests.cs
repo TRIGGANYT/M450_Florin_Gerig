@@ -41,4 +41,17 @@ public class ZinsberechnungTests
 
         Assert.AreEqual(81000m, konto.Guthaben);
     }
+
+    [TestMethod]
+    public void ÄK5_StandardAb50000()
+    {
+        Sparkonto konto = new Sparkonto();
+        konto.Status = Kontostatus.Standard;
+        konto.ZahleEin(80000m);
+
+        konto.SchreibeZinsGut(360);
+        konto.SchliesseKontAb();
+
+        Assert.AreEqual(80800m, konto.Guthaben);
+    }
 }

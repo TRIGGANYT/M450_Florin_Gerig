@@ -51,7 +51,7 @@ public abstract class Bankkonto : IKonto
         }
         else
         {
-            zinssatz = Habenzins - 0.5m;
+            zinssatz = Habenzins - 1m;
         }
 
         aufgelaufeneZinsen += Guthaben * zinssatz * anzahlTage / 36000m;
