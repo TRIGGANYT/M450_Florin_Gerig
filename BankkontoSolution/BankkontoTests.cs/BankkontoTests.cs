@@ -177,4 +177,14 @@ public class BankkontoTests
         Assert.AreEqual(20002020m, konto.Guthaben);
     }
 
+    [TestMethod]
+    public void S4_1_BetragAbheben()
+    {
+        Bankkonto konto = new Privatkonto();
+        konto.ZahleEin(1000m);
+
+        konto.Beziehe(100m);
+
+        Assert.AreEqual(900m, konto.Guthaben);
+    }
 }
