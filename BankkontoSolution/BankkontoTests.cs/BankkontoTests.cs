@@ -30,4 +30,13 @@ public class BankkontoTests
         konto.ZahleEin(1000m);
         Assert.AreEqual(1000m, konto.Guthaben);
     }
+
+    [TestMethod]
+    public void ZahleEin_MehrereEinzahlungen()
+    {
+        Bankkonto konto = new Bankkonto();
+        konto.ZahleEin(1000m);
+        konto.ZahleEin(500m);
+        Assert.AreEqual(1500m, konto.Guthaben);
+    }
 }
