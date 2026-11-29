@@ -41,6 +41,14 @@ public abstract class Bankkonto : IKonto
         {
             zinssatz = Habenzins;
         }
+        else if (Guthaben < 50000m)
+        {
+            zinssatz = Habenzins - 0.5m;
+        }
+        else if (Status == Kontostatus.VIP)
+        {
+            zinssatz = Habenzins - 0.75m;
+        }
         else
         {
             zinssatz = Habenzins - 0.5m;
