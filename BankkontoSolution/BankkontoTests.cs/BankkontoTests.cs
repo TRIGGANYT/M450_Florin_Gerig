@@ -196,4 +196,23 @@ public class BankkontoTests
 
         Assert.IsTrue(privatkonto.Habenzins < sparkonto.Habenzins);
     }
+
+    [TestMethod]
+    public void R5_ZinsenSindNichtKundenabhaengig()
+    {
+        Privatkonto privatkonto1 = new Privatkonto();
+        Privatkonto privatkonto2 = new Privatkonto();
+
+        Sparkonto sparkonto1 = new Sparkonto();
+        Sparkonto sparkonto2 = new Sparkonto();
+
+        Jugendkonto jugendkonto1 = new Jugendkonto();
+        Jugendkonto jugendkonto2 = new Jugendkonto();
+
+        Assert.AreEqual(privatkonto1.Habenzins, privatkonto2.Habenzins);
+
+        Assert.AreEqual(sparkonto1.Habenzins, sparkonto2.Habenzins);
+
+        Assert.AreEqual(jugendkonto1.Habenzins, jugendkonto2.Habenzins);
+    }
 }
