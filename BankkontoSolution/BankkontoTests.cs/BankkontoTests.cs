@@ -20,6 +20,7 @@ public class BankkontoTests
     {
         Bankkonto konto1 = new Bankkonto();
         Bankkonto konto2 = new Bankkonto();
+
         Assert.AreNotEqual(konto1.KontoNummer, konto2.KontoNummer);
     }
 
@@ -35,8 +36,10 @@ public class BankkontoTests
     public void ZahleEin_MehrereEinzahlungen()
     {
         Bankkonto konto = new Bankkonto();
+
         konto.ZahleEin(1000m);
         konto.ZahleEin(500m);
+
         Assert.AreEqual(1500m, konto.Guthaben);
     }
 
@@ -44,8 +47,10 @@ public class BankkontoTests
     public void Beziehe_VerringertGuthaben()
     {
         Bankkonto konto = new Bankkonto();
+
         konto.ZahleEin(1000m);
         konto.Beziehe(500m);
+
         Assert.AreEqual(500m, konto.Guthaben);
     }
 
@@ -55,5 +60,18 @@ public class BankkontoTests
         Bankkonto konto = new Bankkonto();
         konto.Beziehe(500m);
         Assert.AreEqual(-500m, konto.Guthaben);
+    }
+
+    [TestMethod]
+    public void Transferiere_UeberweistGeld()
+    {
+        Bankkonto konto1 = new Bankkonto();
+        Bankkonto konto2 = new Bankkonto();
+
+        konto1.ZahleEin(1000m);
+        konto1.Transferiere(konto2, 400m);
+
+        Assert.AreEqual(600m, konto1.Guthaben);
+        Assert.AreEqual(400m, konto2.Guthaben);
     }
 }

@@ -18,4 +18,9 @@ public class Bankkonto
     {
         Guthaben -= betrag;
     }
+    public void Transferiere(Bankkonto konto, decimal betrag)
+    {
+        Beziehe(betrag);
+        konto.ZahleEin(betrag);
+    }
 }
