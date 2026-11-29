@@ -47,4 +47,27 @@ public class PrivatkontoTests
 
         Assert.AreEqual(0m, konto.Guthaben);
     }
+
+    [TestMethod]
+    public void R11_JahresgebuehrWirdAbgezogen()
+    {
+        Privatkonto konto = new Privatkonto();
+        konto.ZahleEin(1000m);
+
+        konto.SchliesseKontAb();
+
+        Assert.AreEqual(950m, konto.Guthaben);
+    }
+
+    [TestMethod]
+    public void R11_KontoabschlussMitZinsen()
+    {
+        Privatkonto konto = new Privatkonto();
+        konto.ZahleEin(1000m);
+
+        konto.SchreibeZinsGut(360);
+        konto.SchliesseKontAb();
+
+        Assert.AreEqual(960m, konto.Guthaben);
+    }
 }

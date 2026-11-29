@@ -9,6 +9,7 @@ public abstract class Bankkonto : IKonto
     public static decimal AktivZins { get; set; } = 5m;
     private decimal aufgelaufeneZinsen = 0m;
     public virtual decimal Habenzins => PassivZins;
+    public virtual decimal Jahresgebuehr => 0m;
     public Bankkonto()
     {
         KontoNummer = naechsteNummer;
@@ -45,6 +46,8 @@ public abstract class Bankkonto : IKonto
     public void SchliesseKontAb()
     {
         Guthaben += Math.Round(aufgelaufeneZinsen, 2);
+        Guthaben -= Jahresgebuehr;
+
         aufgelaufeneZinsen = 0m;
     }
 }
