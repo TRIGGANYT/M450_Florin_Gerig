@@ -10,6 +10,7 @@ public abstract class Bankkonto : IKonto
     private decimal aufgelaufeneZinsen = 0m;
     public virtual decimal Habenzins => PassivZins;
     public virtual decimal Jahresgebuehr => 0m;
+    public Kontostatus Status { get; set; } = Kontostatus.Standard;
     public Bankkonto()
     {
         KontoNummer = naechsteNummer;
