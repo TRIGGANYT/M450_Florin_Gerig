@@ -47,4 +47,16 @@ public class SparkontoTests
 
         Assert.AreEqual(100m, konto.Guthaben);
     }
+
+    [TestMethod]
+    public void R1_SparkontoZinsberechnung()
+    {
+        Sparkonto konto = new Sparkonto();
+        konto.ZahleEin(1000m);
+
+        konto.SchreibeZinsGut(360);
+        konto.SchliesseKontAb();
+
+        Assert.AreEqual(1020m, konto.Guthaben);
+    }
 }

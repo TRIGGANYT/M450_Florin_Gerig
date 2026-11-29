@@ -8,6 +8,7 @@ public abstract class Bankkonto : IKonto
     public static decimal PassivZins { get; set; } = 1m;
     public static decimal AktivZins { get; set; } = 5m;
     private decimal aufgelaufeneZinsen = 0m;
+    public virtual decimal Habenzins => PassivZins;
     public Bankkonto()
     {
         KontoNummer = naechsteNummer;
@@ -32,7 +33,7 @@ public abstract class Bankkonto : IKonto
 
         if (Guthaben >= 0)
         {
-            zinssatz = PassivZins;
+            zinssatz = Habenzins;
         }
         else
         {

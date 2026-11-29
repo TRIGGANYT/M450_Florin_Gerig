@@ -187,4 +187,13 @@ public class BankkontoTests
 
         Assert.AreEqual(900m, konto.Guthaben);
     }
+
+    [TestMethod]
+    public void R1_PrivatkontoHatTieferenZins()
+    {
+        Privatkonto privatkonto = new Privatkonto();
+        Sparkonto sparkonto = new Sparkonto();
+
+        Assert.IsTrue(privatkonto.Habenzins < sparkonto.Habenzins);
+    }
 }
