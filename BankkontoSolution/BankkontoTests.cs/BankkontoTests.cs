@@ -8,7 +8,7 @@ public class BankkontoTests
     [TestMethod]
     public void NeuesKonto_GuthabenIstNull()
     {
-        Bankkonto konto = new Bankkonto();
+        Bankkonto konto = new Privatkonto();
 
         decimal guthaben = konto.Guthaben;
 
@@ -18,8 +18,8 @@ public class BankkontoTests
     [TestMethod]
     public void KontoNummern_SindEindeutig()
     {
-        Bankkonto konto1 = new Bankkonto();
-        Bankkonto konto2 = new Bankkonto();
+        Bankkonto konto1 = new Privatkonto();
+        Bankkonto konto2 = new Privatkonto();
 
         Assert.AreNotEqual(konto1.KontoNummer, konto2.KontoNummer);
     }
@@ -27,7 +27,7 @@ public class BankkontoTests
     [TestMethod]
     public void ZahleEin_ErhoehtGuthaben()
     {
-        Bankkonto konto = new Bankkonto();
+        Bankkonto konto = new Privatkonto();
         konto.ZahleEin(1000m);
         Assert.AreEqual(1000m, konto.Guthaben);
     }
@@ -35,7 +35,7 @@ public class BankkontoTests
     [TestMethod]
     public void ZahleEin_MehrereEinzahlungen()
     {
-        Bankkonto konto = new Bankkonto();
+        Bankkonto konto = new Privatkonto();
 
         konto.ZahleEin(1000m);
         konto.ZahleEin(500m);
@@ -46,7 +46,7 @@ public class BankkontoTests
     [TestMethod]
     public void Beziehe_VerringertGuthaben()
     {
-        Bankkonto konto = new Bankkonto();
+        Bankkonto konto = new Privatkonto();
         konto.ZahleEin(1000m);
 
         konto.Beziehe(500m);
@@ -57,7 +57,7 @@ public class BankkontoTests
     [TestMethod]
     public void Beziehe_NegativesGuthaben()
     {
-        Bankkonto konto = new Bankkonto();
+        Bankkonto konto = new Privatkonto();
         konto.Beziehe(500m);
         Assert.AreEqual(-500m, konto.Guthaben);
     }
@@ -65,8 +65,8 @@ public class BankkontoTests
     [TestMethod]
     public void Transferiere_UeberweistGeld()
     {
-        Bankkonto konto1 = new Bankkonto();
-        Bankkonto konto2 = new Bankkonto();
+        Bankkonto konto1 = new Privatkonto();
+        Bankkonto konto2 = new Privatkonto();
         konto1.ZahleEin(1000m);
 
         konto1.Transferiere(konto2, 400m);
@@ -85,7 +85,7 @@ public class BankkontoTests
     [TestMethod]
     public void Kontoabschluss_PositiverZins()
     {
-        Bankkonto konto = new Bankkonto();
+        Bankkonto konto = new Privatkonto();
         konto.ZahleEin(1000m);
 
         konto.SchreibeZinsGut(360);
@@ -97,7 +97,7 @@ public class BankkontoTests
     [TestMethod]
     public void Kontoabschluss_NegativerZins()
     {
-        Bankkonto konto = new Bankkonto();
+        Bankkonto konto = new Privatkonto();
         konto.Beziehe(1000m);
 
         konto.SchreibeZinsGut(360);
@@ -109,7 +109,7 @@ public class BankkontoTests
     [TestMethod]
     public void ZinsErstBeiKontoabschlussGebucht()
     {
-        Bankkonto konto = new Bankkonto();
+        Bankkonto konto = new Privatkonto();
         konto.ZahleEin(1000m);
 
         konto.SchreibeZinsGut(360);
@@ -120,7 +120,7 @@ public class BankkontoTests
     [TestMethod]
     public void Kontoabschluss_KeineDoppeltenZinsen()
     {
-        Bankkonto konto = new Bankkonto();
+        Bankkonto konto = new Privatkonto();
         konto.ZahleEin(1000m);
         konto.SchreibeZinsGut(360);
 
@@ -133,7 +133,7 @@ public class BankkontoTests
     [TestMethod]
     public void Bankkonto_Jahresabschluss_Validierung()
     {
-        Bankkonto konto = new Bankkonto();
+        Bankkonto konto = new Privatkonto();
 
         // 1. März
         konto.ZahleEin(1000m);
