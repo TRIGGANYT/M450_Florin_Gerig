@@ -7,6 +7,7 @@ public class Bankkonto
     public int KontoNummer { get; }
     public static decimal PassivZins { get; set; } = 1m;
     public static decimal AktivZins { get; set; } = 5m;
+    private decimal aufgelaufeneZinsen = 0m;
     public Bankkonto()
     {
         KontoNummer = naechsteNummer;
@@ -24,5 +25,14 @@ public class Bankkonto
     {
         Beziehe(betrag);
         konto.ZahleEin(betrag);
+    }
+    public void SchreibeZinsGut(int anzTage)
+    {
+        aufgelaufeneZinsen += Guthaben * PassivZins * anzTage / 36000m;
+    }
+    public void SchliesseKontAb()
+    {
+        Guthaben += Math.Round(aufgelaufeneZinsen, 2);
+        aufgelaufeneZinsen = 0m;
     }
 }

@@ -81,4 +81,16 @@ public class BankkontoTests
         Assert.AreEqual(1m, Bankkonto.PassivZins);
         Assert.AreEqual(5m, Bankkonto.AktivZins);
     }
+
+    [TestMethod]
+    public void Kontoabschluss_PositiverZins()
+    {
+        Bankkonto konto = new Bankkonto();
+
+        konto.ZahleEin(1000m);
+        konto.SchreibeZinsGut(360);
+        konto.SchliesseKontAb();
+
+        Assert.AreEqual(1010m, konto.Guthaben);
+    }
 }
