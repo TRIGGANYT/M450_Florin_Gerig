@@ -10,4 +10,8 @@ public class Bankkonto
         KontoNummer = naechsteNummer;
         naechsteNummer++;
     }
+    public void ZahleEin(decimal betrag)
+    {
+        Guthaben += betrag;
+    }
 }

@@ -22,4 +22,12 @@ public class BankkontoTests
         Bankkonto konto2 = new Bankkonto();
         Assert.AreNotEqual(konto1.KontoNummer, konto2.KontoNummer);
     }
+
+    [TestMethod]
+    public void ZahleEin_ErhoehtGuthaben()
+    {
+        Bankkonto konto = new Bankkonto();
+        konto.ZahleEin(1000m);
+        Assert.AreEqual(1000m, konto.Guthaben);
+    }
 }
