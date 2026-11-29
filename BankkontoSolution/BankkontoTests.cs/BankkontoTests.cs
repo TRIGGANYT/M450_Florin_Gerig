@@ -160,4 +160,21 @@ public class BankkontoTests
 
         Assert.AreEqual(999.17m, konto.Guthaben);
     }
+
+    [TestMethod]
+    public void S2_1_Einzahlung()
+    {
+        Bankkonto konto = new Testkonto();
+
+        konto.ZahleEin(20m);
+        Assert.AreEqual(20m, konto.Guthaben);
+
+        konto.ZahleEin(2000m);
+        Assert.AreEqual(2020m, konto.Guthaben);
+
+        konto.ZahleEin(20000000m);
+
+        Assert.AreEqual(20002020m, konto.Guthaben);
+    }
+
 }
