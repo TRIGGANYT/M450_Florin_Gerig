@@ -2,6 +2,7 @@
 
 public class Jugendkonto : Bankkonto
 {
+    public override decimal Habenzins => 3m;
     public const decimal Bezugslimite = 500m;
     public override void Beziehe(decimal betrag)
     {

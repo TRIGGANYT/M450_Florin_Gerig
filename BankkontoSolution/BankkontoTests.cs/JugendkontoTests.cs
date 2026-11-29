@@ -94,4 +94,28 @@ public class JugendkontoTests
 
         Assert.AreEqual(1000m, konto.Guthaben);
     }
+
+    [TestMethod]
+    public void R8_JugendkontoHatVorzugszins()
+    {
+        Jugendkonto jugendkonto = new Jugendkonto();
+        Privatkonto privatkonto = new Privatkonto();
+        Sparkonto sparkonto = new Sparkonto();
+
+        Assert.IsTrue(jugendkonto.Habenzins > privatkonto.Habenzins);
+
+        Assert.IsTrue(jugendkonto.Habenzins > sparkonto.Habenzins);
+    }
+
+    [TestMethod]
+    public void R8_JugendkontoZinsberechnung()
+    {
+        Jugendkonto konto = new Jugendkonto();
+        konto.ZahleEin(1000m);
+
+        konto.SchreibeZinsGut(360);
+        konto.SchliesseKontAb();
+
+        Assert.AreEqual(1030m, konto.Guthaben);
+    }
 }
