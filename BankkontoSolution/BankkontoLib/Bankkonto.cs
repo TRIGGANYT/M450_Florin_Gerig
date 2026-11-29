@@ -26,9 +26,20 @@ public class Bankkonto
         Beziehe(betrag);
         konto.ZahleEin(betrag);
     }
-    public void SchreibeZinsGut(int anzTage)
+    public void SchreibeZinsGut(int anzahlTage)
     {
-        aufgelaufeneZinsen += Guthaben * PassivZins * anzTage / 36000m;
+        decimal zinssatz;
+
+        if (Guthaben >= 0)
+        {
+            zinssatz = PassivZins;
+        }
+        else
+        {
+            zinssatz = AktivZins;
+        }
+
+        aufgelaufeneZinsen += Guthaben * zinssatz * anzahlTage / 36000m;
     }
     public void SchliesseKontAb()
     {

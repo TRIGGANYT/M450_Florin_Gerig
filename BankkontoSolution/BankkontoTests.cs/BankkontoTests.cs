@@ -47,8 +47,8 @@ public class BankkontoTests
     public void Beziehe_VerringertGuthaben()
     {
         Bankkonto konto = new Bankkonto();
-
         konto.ZahleEin(1000m);
+
         konto.Beziehe(500m);
 
         Assert.AreEqual(500m, konto.Guthaben);
@@ -67,8 +67,8 @@ public class BankkontoTests
     {
         Bankkonto konto1 = new Bankkonto();
         Bankkonto konto2 = new Bankkonto();
-
         konto1.ZahleEin(1000m);
+
         konto1.Transferiere(konto2, 400m);
 
         Assert.AreEqual(600m, konto1.Guthaben);
@@ -86,11 +86,23 @@ public class BankkontoTests
     public void Kontoabschluss_PositiverZins()
     {
         Bankkonto konto = new Bankkonto();
-
         konto.ZahleEin(1000m);
+
         konto.SchreibeZinsGut(360);
         konto.SchliesseKontAb();
 
         Assert.AreEqual(1010m, konto.Guthaben);
+    }
+
+    [TestMethod]
+    public void Kontoabschluss_NegativerZins()
+    {
+        Bankkonto konto = new Bankkonto();
+        konto.Beziehe(1000m);
+
+        konto.SchreibeZinsGut(360);
+        konto.SchliesseKontAb();
+
+        Assert.AreEqual(-1050m, konto.Guthaben);
     }
 }
