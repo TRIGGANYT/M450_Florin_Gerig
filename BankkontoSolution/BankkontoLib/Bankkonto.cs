@@ -14,4 +14,8 @@ public class Bankkonto
     {
         Guthaben += betrag;
     }
+    public void Beziehe(decimal betrag)
+    {
+        Guthaben -= betrag;
+    }
 }

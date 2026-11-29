@@ -39,4 +39,13 @@ public class BankkontoTests
         konto.ZahleEin(500m);
         Assert.AreEqual(1500m, konto.Guthaben);
     }
+
+    [TestMethod]
+    public void Beziehe_VerringertGuthaben()
+    {
+        Bankkonto konto = new Bankkonto();
+        konto.ZahleEin(1000m);
+        konto.Beziehe(500m);
+        Assert.AreEqual(500m, konto.Guthaben);
+    }
 }
