@@ -43,15 +43,15 @@ public abstract class Bankkonto : IKonto
 
         aufgelaufeneZinsen += Guthaben * zinssatz * anzahlTage / 36000m;
     }
+    public void BerechneTageszins()
+    {
+        SchreibeZinsGut(1);
+    }
     public virtual void SchliesseKontAb()
     {
         Guthaben += Math.Round(aufgelaufeneZinsen, 2);
         Guthaben -= Jahresgebuehr;
 
         aufgelaufeneZinsen = 0m;
-    }
-    public void BerechneTageszins()
-    {
-        SchreibeZinsGut(1);
     }
 }
