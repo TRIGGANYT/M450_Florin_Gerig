@@ -43,8 +43,7 @@ public class PrivatkontoTests
     {
         Privatkonto konto = new Privatkonto();
 
-        Assert.ThrowsExactly<InvalidOperationException>(
-            () => konto.Beziehe(200.01m));
+        Assert.ThrowsExactly<InvalidOperationException>(() => konto.Beziehe(200.01m));
 
         Assert.AreEqual(0m, konto.Guthaben);
     }
