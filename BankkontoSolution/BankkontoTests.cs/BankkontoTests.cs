@@ -74,4 +74,11 @@ public class BankkontoTests
         Assert.AreEqual(600m, konto1.Guthaben);
         Assert.AreEqual(400m, konto2.Guthaben);
     }
+
+    [TestMethod]
+    public void Zinssaetze_SindDefiniert()
+    {
+        Assert.AreEqual(1m, Bankkonto.PassivZins);
+        Assert.AreEqual(5m, Bankkonto.AktivZins);
+    }
 }
