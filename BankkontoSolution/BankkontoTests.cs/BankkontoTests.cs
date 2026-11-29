@@ -48,4 +48,12 @@ public class BankkontoTests
         konto.Beziehe(500m);
         Assert.AreEqual(500m, konto.Guthaben);
     }
+
+    [TestMethod]
+    public void Beziehe_NegativesGuthaben()
+    {
+        Bankkonto konto = new Bankkonto();
+        konto.Beziehe(500m);
+        Assert.AreEqual(-500m, konto.Guthaben);
+    }
 }
