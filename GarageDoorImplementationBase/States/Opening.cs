@@ -9,7 +9,6 @@
 
         public override void DoorIsUp()
         {
-            _doorController.MotorOff();
             _doorController.SetCurrentState(new Open(_doorController));
         }
     }
