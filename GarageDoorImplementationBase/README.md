@@ -69,7 +69,7 @@ Das MSTest-Projekt [GarageDoor.Tests](Tests/GarageDoor.Tests.csproj) ist bereits
 
 In [DoorControllerTests.cs](Tests/DoorControllerTests.cs) enthält `TransitionTreePathReachesExpectedState` eine `DataRow` je Blatt des Baums. Die Testfallkennung und die Ereignisfolge entsprechen der Tabelle. Die erwarteten Zustände und Motorwerte sind als feste Testdaten hinterlegt.
 
-Sechs zusätzliche Tests aus Aufgabe 5-5 prüfen den Startzustand, den ersten Tastendruck, das Erreichen der unteren Endlage, einen vollständigen Öffnungs- und Schliessvorgang sowie beide Zwischenstopps mit Richtungswechsel. Diese Tests prüfen auch wichtige Zwischenzustände.
+Sechs zusätzliche Tests aus Aufgabe 5-5 prüfen den Startzustand, den ersten Tastendruck, beide Endlagen sowie beide Zwischenstopps mit Richtungswechsel. Diese Tests prüfen auch wichtige Zwischenzustände.
 
 Die vorhandene Implementierung wurde in Aufgabe 5-5 in Red-Green-Schritten entwickelt. Für die Anschlussaufgabe werden die Tests anhand des Baums vervollständigt. Insgesamt ergeben sich 21 Testfälle.
 

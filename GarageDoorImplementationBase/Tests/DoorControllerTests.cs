@@ -91,31 +91,32 @@ public class DoorControllerTests
     }
 
     [TestMethod]
-    [DataRow(typeof(Unknown), "", 'U', DriveState.Off)]
-    [DataRow(typeof(Unknown), "", 'D', DriveState.Off)]
-    [DataRow(typeof(Closing), "K", 'U', DriveState.OnDown)]
-    [DataRow(typeof(Closed), "KD", 'U', DriveState.Off)]
-    [DataRow(typeof(Closed), "KD", 'D', DriveState.Off)]
-    [DataRow(typeof(Opening), "KDK", 'D', DriveState.OnUp)]
-    [DataRow(typeof(Open), "KDKU", 'U', DriveState.Off)]
-    [DataRow(typeof(Open), "KDKU", 'D', DriveState.Off)]
-    [DataRow(typeof(ClosingStopped), "KK", 'U', DriveState.Off)]
-    [DataRow(typeof(ClosingStopped), "KK", 'D', DriveState.Off)]
-    [DataRow(typeof(OpeningStopped), "KDKK", 'U', DriveState.Off)]
-    [DataRow(typeof(OpeningStopped), "KDKK", 'D', DriveState.Off)]
-    public void UnexpectedLimitDoesNotChangeState(Type expectedState, string setup, char limit, DriveState expectedDrive)
+    [DataRow("T01", "U", typeof(Unknown), DriveState.Off)]
+    [DataRow("T02", "D", typeof(Unknown), DriveState.Off)]
+    [DataRow("T03", "KU", typeof(Closing), DriveState.OnDown)]
+    [DataRow("T04", "KDU", typeof(Closed), DriveState.Off)]
+    [DataRow("T05", "KDD", typeof(Closed), DriveState.Off)]
+    [DataRow("T06", "KDKUK", typeof(Closing), DriveState.OnDown)]
+    [DataRow("T07", "KDKUU", typeof(Open), DriveState.Off)]
+    [DataRow("T08", "KDKUD", typeof(Open), DriveState.Off)]
+    [DataRow("T09", "KDKD", typeof(Opening), DriveState.OnUp)]
+    [DataRow("T10", "KDKKK", typeof(Closing), DriveState.OnDown)]
+    [DataRow("T11", "KDKKU", typeof(OpeningStopped), DriveState.Off)]
+    [DataRow("T12", "KDKKD", typeof(OpeningStopped), DriveState.Off)]
+    [DataRow("T13", "KKK", typeof(Opening), DriveState.OnUp)]
+    [DataRow("T14", "KKU", typeof(ClosingStopped), DriveState.Off)]
+    [DataRow("T15", "KKD", typeof(ClosingStopped), DriveState.Off)]
+    public void TransitionTreePathReachesExpectedState(string testCase, string signals, Type expectedState, DriveState expectedDrive)
     {
         var controller = new DoorController(new Motor());
-        foreach (char signal in setup)
+
+        foreach (char signal in signals)
         {
             SendSignal(controller, signal);
         }
-        Assert.IsInstanceOfType(controller.CurrentDoorState, expectedState);
 
-        SendSignal(controller, limit);
-
-        Assert.IsInstanceOfType(controller.CurrentDoorState, expectedState);
-        Assert.AreEqual(expectedDrive, controller.AntriebsZustand);
+        Assert.IsInstanceOfType(controller.CurrentDoorState, expectedState, $"{testCase}, Folge {signals}");
+        Assert.AreEqual(expectedDrive, controller.AntriebsZustand, $"{testCase}, Folge {signals}");
     }
 
     private static void SendSignal(DoorController controller, char signal)
