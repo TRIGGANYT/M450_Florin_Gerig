@@ -5,6 +5,7 @@
         public Closing(DoorController controller) : base(controller)
         {
             Console.WriteLine(":Zustand Schliessend");
+            controller.MotorOnDown();
         }
     }
 }
