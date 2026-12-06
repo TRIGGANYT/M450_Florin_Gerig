@@ -13,5 +13,11 @@
             _doorController.SetCurrentState(new Closed(_doorController));
         }
 
+
+        public override void KeyPressed()
+        {
+            _doorController.SetCurrentState(new ClosingStopped(_doorController));
+        }
+
     }
 }

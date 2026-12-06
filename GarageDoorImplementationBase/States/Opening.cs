@@ -11,5 +11,11 @@
         {
             _doorController.SetCurrentState(new Open(_doorController));
         }
+
+        public override void KeyPressed()
+        {
+            _doorController.SetCurrentState(new OpeningStopped(_doorController));
+        }
+
     }
 }
