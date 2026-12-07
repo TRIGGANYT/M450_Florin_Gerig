@@ -6,8 +6,16 @@ namespace MoqedCalculator
     {
         private const double Maximalwert = 1_000_000_000_000d;
 
+        private readonly IExchangeRateProvider? exchangeRateProvider;
+
         public Calculator()
         {
+        }
+
+        public Calculator(IExchangeRateProvider exchangeRateProvider)
+        {
+            ArgumentNullException.ThrowIfNull(exchangeRateProvider);
+            this.exchangeRateProvider = exchangeRateProvider;
         }
         
         public void WertebereichUeberschritten(double left, double right)
@@ -23,7 +31,9 @@ namespace MoqedCalculator
 
         public double ConvertChfToUsd(double chf)
         {
-            throw new NotImplementedException();
+            var provider = exchangeRateProvider
+                ?? throw new InvalidOperationException("Für die Währungsumrechnung fehlt ein Wechselkursanbieter.");
+            return chf * provider.GetRate(Currency.USD, Currency.CHF);
         }
 
         public double ConvertUsdToChf(double usd)
