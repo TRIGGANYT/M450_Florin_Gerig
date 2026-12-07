@@ -4,16 +4,16 @@ namespace MoqedCalculator
 {
     public class Calculator : ICalculator
     {
+        private const double Maximalwert = 1_000_000_000_000d;
+
         public Calculator()
         {
         }
         
         public void WertebereichUeberschritten(double left, double right)
         {
-            if (left > 10000000000000 || right > 10000000000000)
-            {
-                throw new ArgumentOutOfRangeException();
-            }
+            PruefeOperand(left, nameof(left));
+            PruefeOperand(right, nameof(right));
         }
 
         public double Add(double left, double right)
@@ -38,8 +38,14 @@ namespace MoqedCalculator
             {
                 throw new DivideByZeroException();
             }
-            return left / right;
 
+            double ergebnis = left / right;
+            if (!LiegtImWertebereich(ergebnis))
+            {
+                throw new OverflowException("Das Ergebnis der Division liegt ausserhalb des Wertebereichs von -10^12 bis +10^12.");
+            }
+
+            return ergebnis;
         }
 
         public double Multiply(double left, double right)
@@ -50,6 +56,20 @@ namespace MoqedCalculator
         public double Subtract(double left, double right)
         {
             throw new NotImplementedException();
+        }
+
+        private static void PruefeOperand(double wert, string parameterName)
+        {
+            if (!LiegtImWertebereich(wert))
+            {
+                throw new ArgumentOutOfRangeException(parameterName, wert,
+                    "Der Operand muss zwischen -10^12 und +10^12 liegen.");
+            }
+        }
+
+        private static bool LiegtImWertebereich(double wert)
+        {
+            return wert >= -Maximalwert && wert <= Maximalwert;
         }
     }
 }
