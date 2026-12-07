@@ -93,6 +93,24 @@ namespace MoqedCalculator
             throw new NotImplementedException();
         }
 
+        // Der Aufrufer öffnet und schliesst die Datenquelle.
+        public double CollectDataFrom(IDataService dataService)
+        {
+            ArgumentNullException.ThrowIfNull(dataService);
+            if (!dataService.GetFirst(out int ersterWert))
+            {
+                return 0d;
+            }
+
+            double summe = ersterWert;
+            while (dataService.GetNext(out int wert))
+            {
+                summe += wert;
+            }
+
+            return summe;
+        }
+
         private static void PruefeOperand(double wert, string parameterName)
         {
             if (!LiegtImWertebereich(wert))
