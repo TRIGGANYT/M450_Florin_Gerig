@@ -31,14 +31,19 @@ namespace MoqedCalculator
 
         public double ConvertChfToUsd(double chf)
         {
-            var provider = exchangeRateProvider
-                ?? throw new InvalidOperationException("Für die Währungsumrechnung fehlt ein Wechselkursanbieter.");
-            return chf * provider.GetRate(Currency.USD, Currency.CHF);
+            return ConvertCurrency(chf, Currency.USD, Currency.CHF);
         }
 
         public double ConvertUsdToChf(double usd)
         {
-            throw new NotImplementedException();
+            return ConvertCurrency(usd, Currency.CHF, Currency.USD);
+        }
+
+        private double ConvertCurrency(double amount, Currency destination, Currency source)
+        {
+            var provider = exchangeRateProvider
+                ?? throw new InvalidOperationException("Für die Währungsumrechnung fehlt ein Wechselkursanbieter.");
+            return amount * provider.GetRate(destination, source);
         }
 
         public double Divide(double left, double right)
