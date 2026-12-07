@@ -20,36 +20,24 @@ namespace RechnerTest
         }
 
         [TestMethod]
-        public void ConvertChfToUsdFragtEinmalDenKursUsdProChfAb()
+        [DataRow(Currency.CHF, Currency.USD, 10d, 1.25d, 12.5d)]
+        [DataRow(Currency.USD, Currency.CHF, 10d, 0.80d, 8d)]
+        public void UmrechnungVerwendetEinmalDenPassendenKurs(
+            Currency ausgangswaehrung, Currency zielwaehrung, double betrag, double kurs, double erwartet)
         {
             // Arrange
             var exProvider = new Mock<IExchangeRateProvider>();
-            exProvider.Setup(p => p.GetRate(Currency.USD, Currency.CHF)).Returns(1.25d);
+            exProvider.Setup(p => p.GetRate(zielwaehrung, ausgangswaehrung)).Returns(kurs);
             var calculator = new Calculator(exProvider.Object);
 
             // Act
-            double usd = calculator.ConvertChfToUsd(10d);
+            double ergebnis = ausgangswaehrung == Currency.CHF
+                ? calculator.ConvertChfToUsd(betrag)
+                : calculator.ConvertUsdToChf(betrag);
 
             // Assert
-            Assert.AreEqual(12.5d, usd, 1e-9);
-            exProvider.Verify(p => p.GetRate(Currency.USD, Currency.CHF), Times.Once());
-            exProvider.VerifyNoOtherCalls();
-        }
-
-        [TestMethod]
-        public void ConvertUsdToChfFragtEinmalDenKursChfProUsdAb()
-        {
-            // Arrange
-            var exProvider = new Mock<IExchangeRateProvider>();
-            exProvider.Setup(p => p.GetRate(Currency.CHF, Currency.USD)).Returns(0.80d);
-            var calculator = new Calculator(exProvider.Object);
-
-            // Act
-            double chf = calculator.ConvertUsdToChf(10d);
-
-            // Assert
-            Assert.AreEqual(8d, chf, 1e-9);
-            exProvider.Verify(p => p.GetRate(Currency.CHF, Currency.USD), Times.Once());
+            Assert.AreEqual(erwartet, ergebnis, 1e-9);
+            exProvider.Verify(p => p.GetRate(zielwaehrung, ausgangswaehrung), Times.Once());
             exProvider.VerifyNoOtherCalls();
         }
     }
