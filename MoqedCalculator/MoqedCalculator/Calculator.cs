@@ -7,6 +7,7 @@ namespace MoqedCalculator
         private const double Maximalwert = 1_000_000_000_000d;
 
         private readonly IExchangeRateProvider? exchangeRateProvider;
+        private readonly IExpressionEvaluator? expressionEvaluator;
 
         public Calculator()
         {
@@ -18,6 +19,13 @@ namespace MoqedCalculator
             this.exchangeRateProvider = exchangeRateProvider;
         }
         
+        public Calculator(IExchangeRateProvider exchangeRateProvider, IExpressionEvaluator expressionEvaluator)
+            : this(exchangeRateProvider)
+        {
+            ArgumentNullException.ThrowIfNull(expressionEvaluator);
+            this.expressionEvaluator = expressionEvaluator;
+        }
+
         public void WertebereichUeberschritten(double left, double right)
         {
             PruefeOperand(left, nameof(left));
@@ -61,6 +69,18 @@ namespace MoqedCalculator
             }
 
             return ergebnis;
+        }
+
+        public double Eval(string expression)
+        {
+            var evaluator = expressionEvaluator
+                ?? throw new InvalidOperationException("Für die Auswertung fehlt ein Ausdrucksdienst.");
+            if (!evaluator.ExpressionValidate(expression))
+            {
+                throw new InvalidArgumentException("Der Ausdruck kann nicht ausgewertet werden.", nameof(expression));
+            }
+
+            return evaluator.ExpressionEvaluate(expression);
         }
 
         public double Multiply(double left, double right)

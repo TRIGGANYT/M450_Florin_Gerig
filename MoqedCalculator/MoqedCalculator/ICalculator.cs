@@ -15,5 +15,6 @@ namespace MoqedCalculator
 
         double ConvertUsdToChf(double usd);
         double ConvertChfToUsd(double chf);
+        double Eval(string expression);
     }
 }
